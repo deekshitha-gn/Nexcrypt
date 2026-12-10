@@ -39,22 +39,21 @@ app.add_middleware(
 )
 
 # ---------------------------------------------------------------
-# 3. Routers (added in later steps)
-# Each router lives in its own file inside the routers/ folder.
-# When a router is ready, remove the "#" from its two lines.
-# "prefix" puts every URL of that router under one path, e.g.
-# /api/auth/login. "tags" groups them nicely in /docs.
+# 3. Routers
 # ---------------------------------------------------------------
-# from routers import auth, users, questions, setters, centres, papers
-#
-# app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
-# app.include_router(users.router, prefix="/api/users", tags=["Users"])
-# app.include_router(questions.router, prefix="/api/questions", tags=["Questions"])
-# app.include_router(setters.router, prefix="/api/setters", tags=["Setters"])
-# app.include_router(centres.router, prefix="/api/centres", tags=["Centres"])
-# app.include_router(papers.router, prefix="/api/papers", tags=["Papers"])
 
+from routers import users, subjects, questions, papers,topics,auth,setters,centres
+from routers import paper_access
 
+app.include_router(users.router)
+app.include_router(subjects.router)
+app.include_router(questions.router)
+app.include_router(papers.router)
+app.include_router(topics.router)
+app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(setters.router)
+app.include_router(centres.router)
+app.include_router(paper_access.router)
 # ---------------------------------------------------------------
 # 4. Basic endpoints
 # ---------------------------------------------------------------

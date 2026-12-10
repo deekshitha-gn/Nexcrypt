@@ -2,48 +2,58 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy import URL
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import DeclarativeBase
 
-# Load backend/.env no matter where the app is started from
+# Load environment variables from backend/.env
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
-def _require(name: str) -> str:
-    """Read a setting from .env, or stop with a clear message if it is missing."""
+def require(name: str) -> str:
     value = os.getenv(name)
     if not value:
-        raise RuntimeError(f"Missing environment variable: {name} (check backend/.env)")
+        raise RuntimeError(
+            f"Missing environment variable: {name}"
+        )
     return value
 
 
-# URL.create safely handles special characters in the password
+# PostgreSQL connection URL
 DATABASE_URL = URL.create(
-    drivername="postgresql+psycopg",
-    username=_require("DB_USER"),
-    password=_require("DB_PASSWORD"),
-    host=_require("DB_HOST"),
-    port=int(_require("DB_PORT")),
-    database=_require("DB_NAME"),
+    drivername="postgresql+asyncpg",
+    username=require("DB_USER"),
+    password=require("DB_PASSWORD"),
+    host=require("DB_HOST"),
+    port=int(require("DB_PORT")),
+    database=require("DB_NAME"),
 )
 
-# The engine manages connections to PostgreSQL
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+# Create asynchronous database engine
+engine = create_async_engine(
+    DATABASE_URL,
+    echo=True,
+    pool_pre_ping=True,
+)
 
-# Each API request gets its own session (a conversation with the database)
-SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
+# Create asynchronous database sessions
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
 
 
+# Base class for all database models
 class Base(DeclarativeBase):
-    """All database models (Step 4) will inherit from this class."""
     pass
 
 
-def get_db():
-    """FastAPI dependency: opens a session, then always closes it."""
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+# FastAPI database dependency
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session
