@@ -1,0 +1,20 @@
+[
+    {
+        "event_type": "APPROVAL",
+        "actor": "T1",
+        "details": {
+            "paper": "PAPER01",
+            "status": "approved"
+        },
+        "timestamp": "2026-12-10T09:33:00.644226+00:00"
+    },
+    {
+        "event_type": "ACCESS",
+        "actor": "CENTRE01",
+        "details": {
+            "paper": "PAPER01",
+            "status": "granted"
+        },
+        "timestamp": "2026-12-10T09:33:00.645046+00:00"
+    }
+]

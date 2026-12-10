@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+cd ghostpaper
+pip install cryptography
+pip install fastapi uvicorn pytest qrcode
+pip list
+
