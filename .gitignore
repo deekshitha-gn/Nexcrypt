@@ -6,3 +6,27 @@ dist/
 .env.*
 *.tsbuildinfo
 .vscode/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+
+# Database
+*.db
+
+# Nodegit add .gitignore GHOST-PAPER/backend/
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Temporary Git backup
+/Nexcrypt-git-backup/
